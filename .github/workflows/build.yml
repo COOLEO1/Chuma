@@ -32,8 +32,8 @@ jobs:
           pip install pillow
           python tools/make_icon.py
           dart run flutter_launcher_icons
-      - name: Build
-        run: flutter build apk --release --target-platform android-arm --build-number=${{ github.run_number }}
+      - name: Build universal APK (32-bit + 64-bit ARM)
+        run: flutter build apk --release --target-platform android-arm,android-arm64 --build-number=${{ github.run_number }}
       - name: Sign
         env:
           KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
