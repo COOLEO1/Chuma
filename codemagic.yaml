@@ -1,6 +1,6 @@
 workflows:
-  chuma-android:
-    name: Chuma Android APK
+  chuma-huawei-y6p:
+    name: Chuma - Huawei Y6p (32-bit ARM)
     max_build_duration: 60
     instance_type: linux_x2
 
@@ -25,15 +25,14 @@ workflows:
           python3 tools/make_icon.py
           dart run flutter_launcher_icons
 
-      - name: Build release APK
+      - name: Build release APK (32-bit ARM only)
         script: |
           flutter build apk --release \
-            --target-platform android-arm,android-arm64 \
+            --target-platform android-arm \
             --build-number="${CM_BUILD_NUMBER:-1}"
 
     artifacts:
       - build/app/outputs/flutter-apk/app-release.apk
-      - build/app/outputs/flutter-apk/*.apk
 
     publishing:
       email:
