@@ -69,7 +69,19 @@ class TodayScreen extends StatelessWidget {
             ]),
           ),
         ] else ...[
-          sectionTitle('Your goals'),
+          Row(
+            children: [
+              Expanded(child: sectionTitle('Your goals')),
+              TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const GoalsScreen(),
+                  ),
+                ),
+                child: Text('View all (${store.goals.length})'),
+              ),
+            ],
+          ),
           for (final g in store.goals.take(3))
             Padding(
                 padding: const EdgeInsets.only(bottom: 10),
